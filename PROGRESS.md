@@ -8,9 +8,11 @@
 
 . Started: 23 December 2026
 
-. last updated: 24/12/26 08:37 PM 
+. last updated: 24/12/26 08:46 PM 
 
 . Current Phase: Learning
+
+. Completed Phases: None
 
 
 -Learning status-
@@ -20,7 +22,9 @@
 
 Status:- In progress 
 
-Currently studying:- - Section 3: Protocol Endpoints
+Currently studying: Section 3: Protocol Endpoints
+
+Completed Sections: Section 1: introduction / Section 2: Client registration
 
 Study Plan:
 
@@ -136,6 +140,11 @@ NO DOUBTS
 ---
 - ## _Section 2: Client Registration_
 ---
+
+
+**STATUS:** Completed
+
+
 **Date of completion:** 
 
 24/12/26 4:42pm 
