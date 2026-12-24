@@ -8,7 +8,7 @@
 
 . Started: 23 December 2026
 
-. last updated: 24/12/26 07:27 PM 
+. last updated: 24/12/26 08:21 PM 
 
 . Current Phase: Learning
 
@@ -24,14 +24,16 @@ Currently studying:- - Section 3: Protocol Endpoints
 
 Study Plan:
 
-- ### _Section 1: Introduction._
+- ## _Section 1: Introduction._
 - --
 
 
 
- Date of completion: 24/12/26 01:08 AM
+ **Date of completion:**
+
+24/12/26 01:08 AM
  
- Key concepts understood:
+### Key concepts understood:
  
 1. #### ROLES:
 - ##### Resource Owner:
@@ -130,10 +132,12 @@ Important questions / doubts:
 NO DOUBTS
 
 ---
-- ### _Section 2: Client Registration_
+- ## _Section 2: Client Registration_
 ---
- Date of completion: 24/12/26 4:42pm 
- Key concepts understood:
+**Date of completion:** 
+
+24/12/26 4:42pm 
+### Key concepts understood:
 1. #### Client Registration:
 Before the any access token is issued a client must registers with the authorization server, to register client ,must specify the client type it is, list of client redirect URIs and other info required like application name, website, description, logo image, the
 acceptance of legal terms.
@@ -154,14 +158,53 @@ Client type is the way to define a client based on its ability to authenticate s
 - ###### Confidential client:
 Client capable of maintaining the confidentiality of their credentials, usually clients implemented on a secure backend server with restrictive access to client credentials, or capable of secure client authentication with other means
 
-- ###### Public clients:
+- ###### Public client:
 Client incapable of maintaining the confidentiality of their credentials, mainly apps running natively on the device or web application executing inside the browser, They don't have a backend server to secure client credentials securely.
 
 3. #### Client Identifiers:
 the authorization server assigns the registered the client with a client identifiers which is basically a string containing registration info of the client. It can't be used for client authentication as its publicly exposed 
 
 4. #### Client authentication:
-A way to identify and make sure the client making the request is the same as the one registered with authorization server 
+A way to identify and make sure the client making the request is the same as the one registered with authorization server.
+if the client is a confidential client then the authorization server and client establish a authentication method suitable for the required security measure. Typically client are issued  credentials (passwords/pins/passkeys) to authenticate themselves.
+
+
+The authorization server may establish a client authentication for a public client, but it **MUST NOT** rely on the authentication to identify the client
+
+
+The clients **MUST NEVER** use more than one authentication method for each request.
+
+5. #### Client Password:
+Client are assigned a password to authenticate with the authorization server, they may use the HTTP authenticate scheme recommended to use so the authorization server knows the format of the authentication request. 
+The authorization server must support the BASIC HTTP authentication scheme to authenticate the clients that were issued a password. 
+
+The username is the client identifier encoded using a urlencoder, the password is the assigned password encoded using the same encoder used to encode the identifier, they are placed together with a ':' seperating them before they are encoded
+
+- **_example_:**
+Encode --> (client_id):(client_password) = czZCaGRSa3F0Mzo3RmpmcDBaQnIxS3REUmJuZlZkbUl3
+
+it is then placed in the authorization header
+
+**Authorization: Basic** (the method used for encoding) **czZCaGRSa3F0Mzo3RmpmcDBaQnIxS3REUmJuZlZkbUl3**
+#TLS is still use to secure the request as the HHTP BASIC authentication scheme doesn't protect the client credentials
+
+For clients unable to use HTTP Basic Authentication scheme can use add the credentials in the request body using the headers
+#Not recommended to use and should be allowed for clients unable to use HTTP Basic Authentication scheme
+
+client_id: (the client identifier)
+
+
+client_secret: (the client password assigned by the authorization server)
+alsop
+
+
+The client **MUST NEVER** add the credentials in the request URI
+
+##### Other authentication method:
+The client can use other authentication methods according to the security requirements of the authorization server and if its supported by authorization server. But when using the other authentication methods the authorization server must define a mapping between the client identifier and the authentication scheme.
+
+
+
 
 
  
@@ -191,5 +234,6 @@ A way to identify and make sure the client making the request is the same as the
  Date of completion:
  Key concepts understood:
  Important questions / doubts:
+ 
  
 
