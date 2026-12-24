@@ -4,7 +4,7 @@
 
 - [Project Overview](#project-overview)
 - [Learning status](#learning-status)
-  - [RFC 6749 – OAuth 2.0 Framework](#1-rfc-6749--oauth-20-framework)
+  - [RFC 6749 – OAuth 2.0 Framework](#1--rfc-6749--oauth-20-framework)
     - [Section 1: Introduction](#section-1-introduction)
       - [Key concepts understood](#key-concepts-understood)
         - [Roles](#1-roles)
@@ -14,10 +14,10 @@
         - [Resource Server](#resource-server)
         - [Authorization Grant](#2-authorization-grant)
           - [Grant types](#grant-types)
-          - [Authorization Code](#authorization-code)
-          - [Implicit](#implicit)
-          - [Resource Owner Password Credentials](#resource-owner-password-credentials)
-          - [Client Credentials](#client-credentials)
+            - [Authorization Code](#authorization-code)
+            - [Implicit](#implicit)
+            - [Resource Owner Password Credentials](#resource-owner-password-credentials)
+            - [Client Credentials](#client-credentials)
         - [Access Token](#3-access-token)
           - [Protocol flow](#protocol-flow)
         - [Refresh Token](#4-refresh-token)
@@ -26,18 +26,18 @@
     - [Section 2: Client Registration](#section-2-client-registration)
       - [Key concepts understood](#key-concepts-understood-1)
         - [Client Registration](#1-client-registration)
-        - [Type of methods of registration](#type-of-methods-of-registration)
-        - [Direct Registration](#direct-registration)
-        - [Self Issued Assertion](#self-issued-assertion)
-        - [Third Party Issued Assertion](#third-party-issued-assertion)
-        - [Trusted channel](#trusted-channel)
-        - [Client type](#2-client-type)
-        - [Confidential client](#confidential-client)
-        - [Public client](#public-client)
-        - [Client Identifiers](#3-client-identifiers)
-        - [Client authentication](#4-client-authentication)
-        - [Client Password](#5-client-password)
-        - [Other authentication method](#other-authentication-method)
+          - [Type of methods of registration](#type-of-methods-of-registration)
+            - [Direct Registration](#direct-registration)
+            - [Self Issued Assertion](#self-issued-assertion)
+            - [Third Party Issued Assertion](#third-party-issued-assertion)
+            - [Trusted channel](#trusted-channel)
+         - [Client type](#2-client-type)
+            - [Confidential client](#confidential-client)
+            - [Public client](#public-client)
+         - [Client Identifiers](#3-client-identifiers)
+         - [Client authentication](#4-client-authentication)
+         - [Client Password](#5-client-password)
+         - [Other authentication method](#other-authentication-method)
       - [Important questions / doubts](#important-questions--doubts-1)
     - [Section 3: Protocol Endpoints](#section-3-protocol-endpoints)
       - [Key concepts understood](#key-concepts-understood-2)
@@ -55,7 +55,7 @@
       - [Key concepts understood](#key-concepts-understood-6)
       - [Important questions / doubts](#important-questions--doubts-6)
 
-## Project Overview-
+## Project Overview
 
 . Project: OAuth 2.0 Security Lab
 
@@ -96,7 +96,7 @@ Study Plan:
  
 ##### Key concepts understood:
  
-1. ###### ROLES:
+###### 1. Roles
 - ###### Resource Owner:
 The entity capable of granting access to a protected resource to a client requesting the resource. When the resource owner is a person, it is referred to as an end-user 
 - ###### Client:
@@ -106,7 +106,7 @@ The server that the authorizes the client the client to access the protected aft
 - ###### Resource Server:
 The server that hosts the protected resource and is capable of the accepting and validating access token.
 
-2. ###### Authorization Grant
+###### 2. Authorization Grant
 credentials granted by the resource owner to the client to obtain access token
 
 ##### Grant types:
@@ -119,7 +119,7 @@ credentials granted by the resource owner to the client to obtain access token
 - ###### Client Credentials:
   A server to server login(no end-user involved), the client(server) requests the authorization       server for the access token using its own credentials and secret as authorization grant
 
-3. ###### Access Token:
+###### 3. Access Token:
 A key obtained by the handing in the authorization grant to access the protected resource in the    server
 ##### Protocol flow:
 
@@ -154,7 +154,7 @@ A key obtained by the handing in the authorization grant to access the protected
         serves the request.
         
 
-4. ###### Refresh Token:
+###### 4. Refresh Token:
 a token obtained by the client along side auth grant, used the get a new grant with less or equal scope when the current grant expires or become invalid 
 
 ##### Protocol Flow with the Refresh token
@@ -204,7 +204,7 @@ NO DOUBTS
 
 24/12/26 4:42pm 
 ##### Key concepts understood:
-1. ###### Client Registration:
+###### 1. Client Registration:
 Before the any access token is issued a client must registers with the authorization server, to register client ,must specify the client type it is, list of client redirect URIs and other info required like application name, website, description, logo image, the
 acceptance of legal terms.
 
@@ -218,7 +218,7 @@ acceptance of legal terms.
 - ###### Trusted channel:
   The authorization server looks for the client details in a trusted channel to get it registered.
 
-2. ###### Client type:
+###### 2. Client type:
 Client type is the way to define a client based on its ability to authenticate securely with the authorization server. Client type is based on the authorization server definition of secure authentication and the level of exposure of the client credentials the authorization server assigns grant type according to the client type of the client. There is primarily 2 client types
 
 - ###### Confidential client:
@@ -227,10 +227,10 @@ Client capable of maintaining the confidentiality of their credentials, usually 
 - ###### Public client:
 Client incapable of maintaining the confidentiality of their credentials, mainly apps running natively on the device or web application executing inside the browser, They don't have a backend server to secure client credentials securely.
 
-3. ###### Client Identifiers:
+###### 3. Client Identifiers:
 the authorization server assigns the registered the client with a client identifiers which is basically a string containing registration info of the client. It can't be used for client authentication as its publicly exposed 
 
-4. ###### Client authentication:
+###### 4. Client authentication:
 A way to identify and make sure the client making the request is the same as the one registered with authorization server.
 if the client is a confidential client then the authorization server and client establish a authentication method suitable for the required security measure. Typically client are issued  credentials (passwords/pins/passkeys) to authenticate themselves.
 
@@ -240,7 +240,7 @@ The authorization server may establish a client authentication for a public clie
 
 The clients **MUST NEVER** use more than one authentication method for each request.
 
-5. ###### Client Password:
+###### 5. Client Password:
 Client are assigned a password to authenticate with the authorization server, they may use the HTTP authenticate scheme recommended to use so the authorization server knows the format of the authentication request. 
 The authorization server must support the BASIC HTTP authentication scheme to authenticate the clients that were issued a password. 
 
