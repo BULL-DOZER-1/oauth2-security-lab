@@ -8,7 +8,7 @@
 
 . Started: 23 December 2026
 
-. last updated: 24/12/26 08:21 PM 
+. last updated: 24/12/26 08:37 PM 
 
 . Current Phase: Learning
 
@@ -27,6 +27,8 @@ Study Plan:
 - ## _Section 1: Introduction._
 - --
 
+
+**STATUS**: Comeplete
 
 
  **Date of completion:**
@@ -127,7 +129,7 @@ a token obtained by the client along side auth grant, used the get a new grant w
         the refresh token, and if valid, issues a new access token (and,
         optionally, a new refresh token).
         
-Important questions / doubts: 
+### Important questions / doubts: 
 
 NO DOUBTS
 
@@ -186,19 +188,27 @@ Encode --> (client_id):(client_password) = czZCaGRSa3F0Mzo3RmpmcDBaQnIxS3REUmJuZ
 it is then placed in the authorization header
 
 **Authorization: Basic** (the method used for encoding) **czZCaGRSa3F0Mzo3RmpmcDBaQnIxS3REUmJuZlZkbUl3**
-#TLS is still use to secure the request as the HHTP BASIC authentication scheme doesn't protect the client credentials
+
+
+###### _#TLS is still use to secure the request as the HHTP BASIC authentication scheme doesn't protect the client credentials_
+
 
 For clients unable to use HTTP Basic Authentication scheme can use add the credentials in the request body using the headers
-#Not recommended to use and should be allowed for clients unable to use HTTP Basic Authentication scheme
+###### #Not recommended to use and should be allowed for clients unable to use HTTP Basic Authentication scheme
+
 
 client_id: (the client identifier)
+
 
 
 client_secret: (the client password assigned by the authorization server)
 alsop
 
 
+
 The client **MUST NEVER** add the credentials in the request URI
+
+
 
 ##### Other authentication method:
 The client can use other authentication methods according to the security requirements of the authorization server and if its supported by authorization server. But when using the other authentication methods the authorization server must define a mapping between the client identifier and the authentication scheme.
@@ -208,32 +218,94 @@ The client can use other authentication methods according to the security requir
 
 
  
- Important questions / doubts:
- 
-- Section 3: Protocol Endpoints
- Date of completion:
- Key concepts understood:
- Important questions / doubts:
- 
-- Section 4: Authorization Grants
- Date of completion:
- Key concepts understood:
- Important questions / doubts:
- 
-- Section 5: Issuing an Access Token
- Date of completion:
- Key concepts understood:
- Important questions / doubts:
- 
-- Section 6: Refreshing an Access Token
- Date of completion:
- Key concepts understood:
- Important questions / doubts:
- 
-- Section 10: Security Considerations
- Date of completion:
- Key concepts understood:
- Important questions / doubts:
- 
- 
+### Important questions / doubts: 
+ Why use Client authentication for public clients if its not reliable to identify them? And what can be used to securely identify a Public client?
 
+ **#ANS:** Client authentication is not only used to identify and authenticate the client but it also helps the authorization server to find the registration details of the client like client type and  Scope, state and duration of access token, etc.
+
+
+The authorization implements parameters like PKCE to securely identify the public client (we will learn more about PKCE later on).
+
+---
+
+ 
+- ## Section 3: Protocol Endpoints
+---
+
+**STATUS:**
+
+ 
+ **Date of completion:**
+
+ 
+ ### Key concepts understood:
+
+ 
+ ### Important questions / doubts:
+
+ 
+ 
+- ## Section 4: Authorization Grants
+---
+
+**STATUS:**
+
+ 
+ **Date of completion:**
+
+ 
+ ### Key concepts understood:
+
+ 
+ ### Important questions / doubts:
+
+ 
+ 
+- ## Section 5: Issuing an Access Token
+---
+
+**STATUS:**
+
+ 
+ **Date of completion:**
+
+ 
+ ### Key concepts understood:
+
+ 
+ ### Important questions / doubts:
+
+ 
+ 
+- ## Section 6: Refreshing an Access Token
+---
+
+**STATUS:**
+
+ 
+ **Date of completion:**
+
+ 
+ ### Key concepts understood:
+
+ 
+ ### Important questions / doubts:
+
+ 
+ 
+- ## Section 10: Security Considerations
+---
+
+**STATUS:**
+
+ 
+ **Date of completion:**
+
+ 
+ ### Key concepts understood:
+
+ 
+ ### Important questions / doubts:
+
+ 
+ 
