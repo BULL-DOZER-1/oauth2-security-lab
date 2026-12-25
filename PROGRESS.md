@@ -8,10 +8,10 @@
     - [Section 1: Introduction](#section-1-introduction)
       - [Key concepts understood](#key-concepts-understood)
         - [Roles](#1-roles)
-        - [Resource Owner](#resource-owner)
-        - [Client](#client)
-        - [Authorization Server](#authorization-server)
-        - [Resource Server](#resource-server)
+          - [Resource Owner](#resource-owner)
+          - [Client](#client)
+          - [Authorization Server](#authorization-server)
+          - [Resource Server](#resource-server)
         - [Authorization Grant](#2-authorization-grant)
           - [Grant types](#grant-types)
             - [Authorization Code](#authorization-code)
@@ -41,6 +41,15 @@
       - [Important questions / doubts](#important-questions--doubts-1)
     - [Section 3: Protocol Endpoints](#section-3-protocol-endpoints)
       - [Key concepts understood](#key-concepts-understood-2)
+         - [1. Protocol Endpoints](#1-protocol-endpoints)
+            - [Authorization Endpoint](#--authorization-endpoint)
+              - [A) Response Type](#a-response-type)
+            - [Token endpoint](#--token-endpoint)
+              - [A) Client Authentication](#a-client-authentication)
+         - [2. Redirection Endpoint](#2-redirection-endpoint)
+            - [Registration requirements](#--registration-requirements)
+            - [Endpoint Content](#--endpoint-content)
+         - [3. Access Token Scope](#3-access-token-scope)  
       - [Important questions / doubts](#important-questions--doubts-2)
     - [Section 4: Authorization Grants](#section-4-authorization-grants)
       - [Key concepts understood](#key-concepts-understood-3)
@@ -63,7 +72,7 @@
 
 . Started: 23 December 2026
 
-. last updated: 25/12/26 00:47 PM 
+. last updated: 25/12/26 05:35 PM 
 
 . Current Phase: Learning
 
@@ -77,9 +86,9 @@
 
 Status:- In progress 
 
-Currently studying: Section 3: Protocol Endpoints
+Currently studying: Section 4: Authorization Grants
 
-Completed Sections: Section 1: introduction / Section 2: Client registration
+Completed Sections: Section 1: introduction / Section 2: Client registration / Section 3: Protocol Endpoints 
 
 Study Plan:
 
@@ -96,7 +105,7 @@ Study Plan:
  
 #### Key concepts understood:
  
-##### 1. Roles
+#### 1. Roles
 - ##### Resource Owner:
 The entity capable of granting access to a protected resource to a client requesting the resource. When the resource owner is a person, it is referred to as an end-user 
 - ##### Client:
@@ -106,7 +115,7 @@ The server that the authorizes the client the client to access the protected aft
 - ##### Resource Server:
 The server that hosts the protected resource and is capable of the accepting and validating access token.
 
-##### 2. Authorization Grant
+#### 2. Authorization Grant
 credentials granted by the resource owner to the client to obtain access token
 
 #### Grant types:
@@ -119,7 +128,7 @@ credentials granted by the resource owner to the client to obtain access token
 - ##### Client Credentials:
   A server to server login(no end-user involved), the client(server) requests the authorization       server for the access token using its own credentials and secret as authorization grant
 
-##### 3. Access Token:
+#### 3. Access Token:
 A key obtained by the handing in the authorization grant to access the protected resource in the    server
 #### Protocol flow:
 
@@ -154,7 +163,7 @@ A key obtained by the handing in the authorization grant to access the protected
         serves the request.
         
 
-##### 4. Refresh Token:
+#### 4. Refresh Token:
 a token obtained by the client along side auth grant, used the get a new grant with less or equal scope when the current grant expires or become invalid 
 
 #### Protocol Flow with the Refresh token
@@ -204,7 +213,7 @@ NO DOUBTS
 
 24/12/26 4:42pm 
 #### Key concepts understood:
-##### 1. Client Registration:
+#### 1. Client Registration:
 Before the any access token is issued a client must registers with the authorization server, to register client ,must specify the client type it is, list of client redirect URIs and other info required like application name, website, description, logo image, the
 acceptance of legal terms.
 
@@ -218,7 +227,7 @@ acceptance of legal terms.
 - ##### Trusted channel:
   The authorization server looks for the client details in a trusted channel to get it registered.
 
-##### 2. Client type:
+#### 2. Client type:
 Client type is the way to define a client based on its ability to authenticate securely with the authorization server. Client type is based on the authorization server definition of secure authentication and the level of exposure of the client credentials the authorization server assigns grant type according to the client type of the client. There is primarily 2 client types
 
 - ##### Confidential client:
@@ -227,10 +236,10 @@ Client capable of maintaining the confidentiality of their credentials, usually 
 - ##### Public client:
 Client incapable of maintaining the confidentiality of their credentials, mainly apps running natively on the device or web application executing inside the browser, They don't have a backend server to secure client credentials securely.
 
-##### 3. Client Identifiers:
+#### 3. Client Identifiers:
 the authorization server assigns the registered the client with a client identifiers which is basically a string containing registration info of the client. It can't be used for client authentication as its publicly exposed 
 
-##### 4. Client authentication:
+#### 4. Client authentication:
 A way to identify and make sure the client making the request is the same as the one registered with authorization server.
 if the client is a confidential client then the authorization server and client establish a authentication method suitable for the required security measure. Typically client are issued  credentials (passwords/pins/passkeys) to authenticate themselves.
 
@@ -240,7 +249,7 @@ The authorization server may establish a client authentication for a public clie
 
 The clients **MUST NEVER** use more than one authentication method for each request.
 
-##### 5. Client Password:
+#### 5. Client Password:
 Client are assigned a password to authenticate with the authorization server, they may use the HTTP authenticate scheme recommended to use so the authorization server knows the format of the authentication request. 
 The authorization server must support the BASIC HTTP authentication scheme to authenticate the clients that were issued a password. 
 
@@ -296,16 +305,98 @@ The authorization implements parameters like PKCE to securely identify the publi
 ### Section 3: Protocol Endpoints
 ---
 
-**STATUS:**
+**STATUS:** Complete
 
  
- **Date of completion:**
+ **Date of completion:** 25/12/26 02:40 PM
 
  
  #### Key concepts understood:
 
+#### 1. Protocol Endpoints: 
+Protocol endpoints are URIs that are involved in the OAuth flow, There are 3 total protocol endpoints used in this service with 2 hosted by the authorization server( authorization endpoint, token endpoin) and 1 client hosted endpoint (redirection endpoint)
+#### - Authorization Endpoint:
+the authorization endpoint is used by the client to obtain the authorization grant from resource owner, it redirect the resource owner user agent to the authorization server to authenticate the resource owner and ask for authorization. 
+
+The authorization server must use TLS as Authorization Endpoint redirection involves the transmission of clear text credentials.
+
+The authorization server must support GET method for the authorization endpoint. 
+
+Any parameter without value or unrecognized parameter should be ignored by the authorization server and any parameter must not be included more than once in response and request.
+
+##### A) Response Type: 
+
+The client can tell the authorization server what response type is desired by it according to the grant type its using using the **"response_type"** parameter according to the grant type its using.
+
+For authorization grant type the parameter must include "code", eg: response_type= code
+For implicit type grant type the parameter must include "token", eg: response_type= Token
+
+The parameter may include space delimited (%x20) list of values that is desired by the client, 
+for eg: **_response_type= code%x20id_token_**
+
+The order of the values doesn't matter. **_response_type= code%x20id_token_** is same as **_response_type= id_token%x20code_**
+
+
+
+#### - Token endpoint 
+Token endpoint is the URI that is used by the client to exchange the authorization grant or refresh token for access token. It is not used in implicit grant type as the access token is directly issued.
+
+The authorization server must support "POST" method for the token endpoint.
+
+The authorization server must use TLS as Token endpoint involves the transmission of clear text credentials. 
+
+Any parameter without value or unrecognized parameter should be ignored by the authorization server and any parameter must not be included more than once in response and request.
+
+##### A) Client authentication:
+Confidential clients or clients that were issued client credentials must authenticate themselves with the authorization server when making request to the token endpoint. Client authentication is used for:
+
+:- Enforcing the binding of refresh token and authorization code to the client they were issued to, this is important when the authorization code transmitted over an insecure channel or when the redirection URI has not been registered.
+
+:- Recovering from compromised clients. When a client is compromised and refresh token or authorization codes are leaked, it is easier to disable the client or change its credentials to stop the attacker from exploiting the stolen refresh token than disabling a big number of refresh token and reassigning them again.
+
+:- Implementing best authentication management practice, which is to periodically rotating client credentials. Rotation of an entire set of refresh tokens can be challenging, while rotation of a single set of client credentials is significantly easier.
+
+An unauthenticated client sending a request to token endpoint in the authorization grant type must identify itself using the assigned **"client_id"** to prevent it from accepting an authorization code meant for another client, this adds a layer of security to the protected resource. 
+
+
+
+#### 2. Redirection Endpoint: 
+Redirection endpoint is used by the authorization server to send the authorization code or access token to the client by directing the resource owner user agent back to the client after the resource owner has granted the authorization. 
+
+
+The redirection endpoint URI MUST be an absolute URI.
+
+The redirection endpoint SHOULD require the use of TLS when the response type is **"Code"** **"token"**. **If the TLS is not available the authorization server may warn the resource owner about the insecure endpoint prior to redirection or refure the the redirection.**
+
+The use of transport-layer security is particularly critical when the authorization process is used as a form of delegated end-user authentication by the client (e.g., third-party sign-in service).
+
+##### - Registration requirements:
+The authorization **MUST** require public clients and confidential clients utilizing the implicit grant type to register their **redirection enpoints**. And all other clients **SHOULD** register their redirect endpoint with authorization server.
+The authorization server **SHOULD** require clients to register their complete redirection URIs, if not possible then the authorization server **SHOULD** require the registration of the URI scheme, authority, and path. The clients can register multiple redirection URIs.
+
+- **The **_SHOULD_** Include the redirect uri in the authorization request using the **_"redirect_uri"_** parameter, the authorization server **_MUST_** compare and match the value of _"redirect_uri"_ received bit by bit against the registered URIs if its a full URI.**
+
+- If an authorization request fails validation due to a missing, invalid, or mismatching redirection URI, the authorization server **SHOULD** inform the resource owner of the error and **MUST NOT** automatically redirect the user-agent to the invalid redirection URI.
+
+##### - Endpoint Content: 
+The redirection URI typically result in an HTML doc response, if the HTML doc is served directly as a response of the redirection URI any script in the HTML doc will have complete access to the credentials contained by the redirection URI. 
+
+The client **SHOULD NOT** contain any third party script (third- party analytics, social plug-ins, ad networks) in the redirection endpoint response, otherwise it **SHOULD** make sure that its own script extract and strip any credentials in the redirection URI before any third party script executes.
+
+Otherwise it can extract the credentials from the URI and redirect the user-agent again to another endpoint without exposing the credentials (in the URI or elsewhere).
+
+#### 3. Access Token Scope:
+The authorization and token endpoints allow the client to specify the scope of the access request using the "scope" request parameter. In turn, the authorization server uses the "scope" response parameter to inform the client of the scope of the access token issued.
+
+The value of the scope parameter is expressed as a list of space-delimited, case-sensitive strings. The strings are defined by the authorization server.
+
+The authorization server MAY fully or partially ignore the scope requested by the client, based on the authorization server policy or the resource owner's instructions.  If the issued access token scope is different from the one requested by the client, the authorization server **MUST** include the "scope" response parameter to inform the client of the actual scope granted.
+
+If the client omits the scope parameter when requesting authorization, the authorization server **MUST** either process the request using a pre-defined default value or fail the request indicating an invalid scope.
+
  
  #### Important questions / doubts:
+ NO DOUBTS 
 
  
  
@@ -314,7 +405,7 @@ The authorization implements parameters like PKCE to securely identify the publi
 
 **STATUS:**
 
- 
+    
  **Date of completion:**
 
  
